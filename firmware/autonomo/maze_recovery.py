@@ -5,8 +5,9 @@ from maze_timed import TimedPolicy
 
 
 class RecoveryController:
-    def __init__(self):
-        self.policy = TimedPolicy()
+    def __init__(self, memory=None):
+        self.memory = memory
+        self.policy = TimedPolicy(memory)
         self.tries = 0
         self.pending = []
         self.direction = None
@@ -43,7 +44,7 @@ class RecoveryController:
         turn_power = cfg.RECOVERY_TURN_PWM
         self.pending += [(sign * turn_power, -sign * turn_power, cfg.TURN_MS,
                           'recuperacao_giro_' + preferred)] * (self.tries + 1)
-        self.policy = TimedPolicy()
+        self.policy = TimedPolicy(self.memory)
         return (0, 0, 0, 'recuperacao_pausa_' + cause)
 
     def decide(self, frame):
@@ -65,10 +66,10 @@ class RecoveryController:
                           for name in frame)
             self.release_seen = self.release_seen + 1 if front >= cfg.TIMED_CLEAR_CM and changed else 0
             if self.release_seen >= 3:
-                self.__init__()
+                self.__init__(self.memory)
             elif cfg.RECOVERY_REPEAT and not self.release_seen and self.cooldown_reads >= cfg.RECOVERY_PAUSE_FRAMES:
                 last_direction = self.direction
-                self.__init__()
+                self.__init__(self.memory)
                 self.direction = last_direction
                 return self.begin_recovery(frame, 'novo_ciclo')
             else:

@@ -41,6 +41,8 @@ class Wheel:
         self.pins = [Pin(forward, Pin.OUT, value=0), Pin(reverse, Pin.OUT, value=0)]
         self.pwm = []
         self.count = 0
+        self.signed_count = 0
+        self.encoder_direction = 0
         self.encoder = Pin(encoder, Pin.IN, Pin.PULL_UP)
         try:
             for pin in self.pins:
@@ -52,6 +54,7 @@ class Wheel:
 
     def edge(self, pin):
         self.count = (self.count + 1) & MASK
+        self.signed_count = (self.signed_count + self.encoder_direction) & MASK
 
     def stop(self):
         for pwm in self.pwm:
@@ -60,6 +63,7 @@ class Wheel:
     def drive(self, direction, power):
         self.stop()
         if direction:
+            self.encoder_direction = 1 if direction > 0 else -1
             self.pwm[0 if direction > 0 else 1].duty_u16(power * 257)
 
     def close(self):
@@ -195,7 +199,16 @@ class Robot:
         from maze_recovery import RecoveryController
         if not cfg.MOTOR_CALIBRATED:
             raise RobotFault('sentido_pendente')
-        policy = RecoveryController()
+        memory = None
+        if cfg.ROUTE_MEMORY_ENABLED:
+            from maze_memory import RouteMemory
+            memory = RouteMemory(cfg.LEFT_TICKS_PER_CM, cfg.RIGHT_TICKS_PER_CM,
+                                 cfg.WHEEL_TRACK_CM, cfg.ODOMETRY_TURN_SCALE,
+                                 cfg.MEMORY_CELL_CM)
+        self.route_memory = memory
+        policy = RecoveryController(memory)
+        previous_counts = (self.left.signed_count, self.right.signed_count)
+        commanded = False
         log = None
         started = None
         reason = 'tempo_concluido'
@@ -205,6 +218,7 @@ class Robot:
                 log = RunLog('last_run.jsonl', dict(seconds=seconds, pwm=cfg.TIMED_PWM,
                              turn_pwm=cfg.TIMED_TURN_PWM, forward_ms=cfg.FORWARD_MS,
                              turn_ms=cfg.TURN_MS, policy=cfg.NAVIGATION_POLICY,
+                             route_memory=cfg.ROUTE_MEMORY_ENABLED,
                              reset_cause=machine.reset_cause()))
             if countdown:
                 for i in range(cfg.START_DELAY_MS // 1000, 0, -1):
@@ -218,6 +232,13 @@ class Robot:
             while seconds is None or time.ticks_diff(time.ticks_ms(), start) < seconds * 1000:
                 self.feed()
                 frame = self.read_frame(front_samples=3)
+                counts = (self.left.signed_count, self.right.signed_count)
+                deltas = [(now - before + (MASK + 1) // 2) % (MASK + 1) - (MASK + 1) // 2
+                          for now, before in zip(counts, previous_counts)]
+                if memory is not None:
+                    memory.update(deltas[0], deltas[1], commanded)
+                previous_counts = counts
+                commanded = False
                 elapsed = time.ticks_diff(time.ticks_ms(), start)
                 if seconds is not None and elapsed >= seconds * 1000:
                     break
@@ -225,6 +246,8 @@ class Robot:
                 if log is not None:
                     self.feed()
                     log.sample(elapsed, frame, action, lp, rp, duration)
+                    if memory is not None and log.count % 10 == 0 and log.count < log.max_records:
+                        log._write(dict(event='odometria', ms=elapsed, pose=memory.snapshot()))
                     self.feed()
                 if cfg.CONSOLE_TELEMETRY:
                     print('NAV', frame, action)
@@ -234,6 +257,7 @@ class Robot:
                     time.sleep_ms(50 if action.startswith('confirmando_') else 300)
                     continue
                 self.drive_ms(lp, rp, duration)
+                commanded = bool(lp and rp)
         except KeyboardInterrupt:
             reason = 'interrompido_pelo_usb'
             self.stop()

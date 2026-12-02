@@ -4,7 +4,8 @@ from maze_policy import distance
 
 
 class TimedPolicy:
-    def __init__(self):
+    def __init__(self, memory=None):
+        self.memory = memory
         self.turning = None
         self.turn_steps = 0
         self.clear_seen = 0
@@ -52,6 +53,8 @@ class TimedPolicy:
             if not sides:
                 return (0, 0, 0, 'sem_leitura_lateral')
             self.turning = max(sides)[1]
+            if self.memory is not None:
+                self.turning = self.memory.prefer(frame) or self.turning
 
         if self.turning:
             if self.still >= 6:

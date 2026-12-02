@@ -109,6 +109,19 @@ class DriverTests(unittest.TestCase):
         self.assertEqual(self.robot.drive_ticks(-20, 25), [20, 25])
         self.assertStopped()
 
+    def test_signed_encoder_tracks_reverse_and_coasting(self):
+        wheel = self.robot.left
+        wheel.drive(-1, 100)
+        wheel.edge(None)
+        wheel.stop()
+        wheel.edge(None)
+        self.assertEqual(wheel.signed_count, self.module.MASK - 1)
+        wheel.drive(1, 100)
+        wheel.edge(None)
+        self.assertEqual(wheel.signed_count, self.module.MASK)
+        wheel.edge(None)
+        self.assertEqual(wheel.signed_count, 0)
+
     def test_no_encoder_progress_stops_both_motors(self):
         self.clock.moving = False
         with self.assertRaisesRegex(self.module.RobotFault, 'sem_resposta'):
