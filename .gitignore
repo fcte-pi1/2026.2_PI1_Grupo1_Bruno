@@ -353,3 +353,8 @@ Thumbs.db
 #Python
 __pycache__/
 *.py[cod]
+# Ferramentas locais, compilacao e backups de bancada (podem conter credenciais)
+.tools/
+build/
+tmp/
+backups/

@@ -1,0 +1,2 @@
+# Dependencia no computador; nao copiar para a ESP32.
+pyserial==3.5
