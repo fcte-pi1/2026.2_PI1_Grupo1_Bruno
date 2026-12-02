@@ -1,0 +1,35 @@
+{"config": {"reset_cause": 3, "turn_pwm": 140, "seconds": 20, "forward_ms": 120, "pwm": 150, "turn_ms": 120}, "event": "inicio"}
+{"rp": 138, "lp": 150, "pulse_ms": 80, "ms": 265, "front": 22.8, "right": 19.4, "left": 4.3, "action": "forward"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 717, "front": 21.2, "right": 19.4, "left": 4.3, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 1207, "front": 21.5, "right": 19.8, "left": 3.9, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 1702, "front": 23.1, "right": 21.4, "left": 5.9, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 2197, "front": 25.2, "right": 22.7, "left": 5.2, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 2692, "front": 25.2, "right": 23.0, "left": 7.1, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 3188, "front": 6.2, "right": 27.1, "left": 36.8, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 3685, "front": 5.6, "right": 27.7, "left": 35.8, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 4182, "front": 4.6, "right": 30.3, "left": 34.5, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 4678, "front": 3.9, "right": 27.4, "left": 32.7, "action": "right"}
+{"rp": 0, "lp": 0, "pulse_ms": 0, "ms": 5176, "front": 3.6, "right": 25.7, "left": 31.9, "action": "recuperacao_pausa_frente_muito_proxima"}
+{"rp": -140, "lp": -140, "pulse_ms": 80, "ms": 5756, "front": 3.6, "right": 25.7, "left": 31.9, "action": "recuperacao_recuo"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 6217, "front": 5.6, "right": 28.0, "left": 31.9, "action": "recuperacao_giro_left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 6717, "front": 5.6, "right": 25.6, "left": 32.9, "action": "recuperacao_giro_left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 7221, "front": 6.2, "right": 25.9, "left": 32.9, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 7724, "front": 6.2, "right": 25.4, "left": 33.5, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 8230, "front": 6.2, "right": 25.4, "left": 32.7, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 8737, "front": 6.2, "right": 25.4, "left": 32.7, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 9246, "front": 6.2, "right": 25.4, "left": 32.7, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 9755, "front": 6.2, "right": 25.4, "left": 32.7, "action": "left"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 10278, "front": 6.2, "right": 25.4, "left": 32.7, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 10798, "front": 4.9, "right": 26.5, "left": 31.1, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 11317, "front": 4.9, "right": 27.4, "left": 31.4, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 11838, "front": 4.9, "right": 27.1, "left": 31.4, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 12359, "front": 5.2, "right": 26.8, "left": 30.8, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 12879, "front": 5.2, "right": 26.8, "left": 31.6, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 13403, "front": 5.2, "right": 26.8, "left": 31.1, "action": "right"}
+{"rp": 0, "lp": 0, "pulse_ms": 0, "ms": 16837, "front": 5.2, "right": 26.8, "left": 30.8, "action": "recuperacao_pausa_sem_progresso_no_giro"}
+{"rp": -140, "lp": -140, "pulse_ms": 80, "ms": 17443, "front": 5.2, "right": 26.8, "left": 30.8, "action": "recuperacao_recuo"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 17926, "front": 6.5, "right": 26.2, "left": 32.4, "action": "recuperacao_giro_right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 18454, "front": 4.9, "right": 27.1, "left": 31.4, "action": "recuperacao_giro_right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 18986, "front": 6.2, "right": 27.2, "left": 31.4, "action": "recuperacao_giro_right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 19520, "front": 6.2, "right": 27.1, "left": 31.4, "action": "right"}
+{"samples": 33, "event": "fim", "reason": "tempo_concluido", "ms": 20048}

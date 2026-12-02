@@ -1,0 +1,28 @@
+{"config": {"reset_cause": 3, "turn_pwm": 140, "seconds": 20, "forward_ms": 120, "pwm": 150, "turn_ms": 120}, "event": "inicio"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 263, "front": 4.9, "right": 27.1, "left": 30.8, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 752, "front": 5.9, "right": 25.7, "left": 33.2, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 8164, "front": 6.2, "right": 26.5, "left": 32.9, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 8657, "front": 6.2, "right": 25.1, "left": 33.5, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 9149, "front": 6.5, "right": 25.4, "left": 34.2, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 9642, "front": 6.5, "right": 25.3, "left": 34.3, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 10138, "front": 6.5, "right": 25.3, "left": 34.2, "action": "left"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 10633, "front": 6.5, "right": 25.4, "left": 34.3, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 11131, "front": 4.9, "right": 28.0, "left": 31.6, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 11633, "front": 4.9, "right": 27.1, "left": 31.1, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 12133, "front": 4.9, "right": 27.4, "left": 31.6, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 12634, "front": 4.9, "right": 25.9, "left": 31.6, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 13135, "front": 4.3, "right": 26.5, "left": 31.1, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 13635, "front": 4.3, "right": 26.3, "left": 31.4, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 14140, "front": 4.3, "right": 26.8, "left": 31.3, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 14644, "front": 4.3, "right": 26.8, "left": 30.8, "action": "right"}
+{"rp": -140, "lp": 140, "pulse_ms": 120, "ms": 15150, "front": 4.6, "right": 26.8, "left": 30.8, "action": "right"}
+{"rp": 0, "lp": 0, "pulse_ms": 0, "ms": 15658, "front": 4.3, "right": 26.8, "left": 30.8, "action": "recuperacao_pausa_sem_progresso_no_giro"}
+{"rp": -150, "lp": -150, "pulse_ms": 120, "ms": 16245, "front": 4.3, "right": 27.1, "left": 31.4, "action": "recuperacao_recuo"}
+{"rp": 165, "lp": -165, "pulse_ms": 120, "ms": 16750, "front": 5.6, "right": 26.0, "left": 32.7, "action": "recuperacao_giro_left"}
+{"rp": 165, "lp": -165, "pulse_ms": 120, "ms": 17266, "front": 6.9, "right": 26.2, "left": 34.2, "action": "recuperacao_giro_left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 17787, "front": 7.8, "right": 25.1, "left": 35.9, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 18307, "front": 7.2, "right": 28.3, "left": 35.1, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 18828, "front": 10.2, "right": 23.9, "left": 36.6, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 19348, "front": 24.9, "right": 20.8, "left": 9.8, "action": "left"}
+{"rp": 140, "lp": -140, "pulse_ms": 120, "ms": 19869, "front": 24.0, "right": 21.1, "left": 38.7, "action": "left"}
+{"samples": 26, "event": "fim", "reason": "tempo_concluido", "ms": 20128}
