@@ -5,6 +5,7 @@ import io
 from pathlib import Path
 import sys
 import types
+import tempfile
 import unittest
 from unittest.mock import patch, Mock
 
@@ -79,12 +80,18 @@ class DriverTests(unittest.TestCase):
         sys.modules.pop('maze_robot', None)
         self.module = importlib.import_module('maze_robot')
         self.module.time = self.clock
+        self.marker_dir = tempfile.TemporaryDirectory()
+        self.module.MANUAL_STOP_FILE = str(Path(self.marker_dir.name) / 'manual_stop')
+        fake_machine.PWRON_RESET = 1
+        fake_machine.WDT_RESET = 3
+        fake_machine.reset_cause = lambda: 0
         self.config = patch.multiple(self.module.cfg, MOTOR_CALIBRATED=True, TURN_CALIBRATED=True)
         self.config.start()
         self.robot = self.module.Robot()
 
     def tearDown(self):
         self.robot.close()
+        self.marker_dir.cleanup()
         self.config.stop()
         self.modules.stop()
         sys.modules.pop('maze_robot', None)
@@ -186,16 +193,49 @@ class DriverTests(unittest.TestCase):
             self.module.start()
         boot_robot.run_timed.assert_called_once_with(seconds=None, watchdog=True, record=True)
 
-    def test_watchdog_reset_does_not_restart_movement(self):
+    def test_watchdog_reset_restarts_autonomous_navigation(self):
         boot_robot = Mock(watchdog=None)
         with patch.object(self.module, 'Robot', return_value=boot_robot), \
              patch.object(self.module.cfg, 'AUTO_START', True), \
              patch.object(self.module.machine, 'reset_cause', return_value=1, create=True), \
              patch.object(self.module.machine, 'WDT_RESET', 1, create=True):
             self.module.start()
-        boot_robot.run_timed.assert_not_called()
+        boot_robot.run_timed.assert_called_once()
         boot_robot.run.assert_not_called()
         boot_robot.close.assert_called_once()
+
+    def test_runtime_exception_requests_reboot_after_closing_motors(self):
+        boot_robot = Mock(watchdog=None)
+        boot_robot.run_timed.side_effect = RuntimeError('falha_transitoria')
+        with patch.object(self.module, 'Robot', return_value=boot_robot), \
+             patch.object(self.module.machine, 'reset', create=True) as reset:
+            reset.side_effect = lambda: boot_robot.close.assert_called_once()
+            self.module.start()
+        reset.assert_called_once()
+
+    def test_manual_usb_stop_survives_watchdog_reset_but_not_power_cycle(self):
+        Path(self.module.MANUAL_STOP_FILE).write_text('USB')
+        with patch.object(self.module.machine, 'reset_cause', return_value=3):
+            self.assertTrue(self.module.manual_stop_active())
+            boot_robot = Mock(watchdog=None)
+            with patch.object(self.module, 'Robot', return_value=boot_robot):
+                self.module.start()
+            boot_robot.run_timed.assert_not_called()
+        with patch.object(self.module.machine, 'reset_cause', return_value=1):
+            self.assertFalse(self.module.manual_stop_active())
+        self.assertFalse(Path(self.module.MANUAL_STOP_FILE).exists())
+
+    def test_three_minute_run_with_watchdog_does_not_write_serial(self):
+        self.robot.read_frame = lambda **kw: dict(front=40, left=20, right=20)
+        wdt = Mock()
+        with patch.object(self.module.machine, 'WDT', return_value=wdt, create=True) as factory, \
+             patch('builtins.print') as output:
+            self.robot.run_timed(seconds=180, countdown=True, watchdog=True)
+        factory.assert_called_once_with(timeout=5000)
+        self.assertGreater(wdt.feed.call_count, 1000)
+        output.assert_not_called()
+        self.assertTrue(self.clock.activation_seen)
+        self.assertStopped()
 
     def test_read_crossing_three_minute_deadline_does_not_move(self):
         def slow_read(**kwargs):

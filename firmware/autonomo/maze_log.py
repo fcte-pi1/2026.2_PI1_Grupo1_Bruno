@@ -1,6 +1,7 @@
 """Registro limitado em JSONL; gravado somente com motores parados."""
 import json
 import os
+import maze_config as cfg
 
 
 class RunLog:
@@ -26,7 +27,8 @@ class RunLog:
             self._disable(error)
 
     def _disable(self, error):
-        print('REGISTRO_INDISPONIVEL', str(error))
+        if cfg.CONSOLE_TELEMETRY:
+            print('REGISTRO_INDISPONIVEL', str(error))
         if self.file is not None:
             try:
                 self.file.close()
@@ -54,5 +56,6 @@ class RunLog:
             try:
                 self.file.close()
             except OSError as error:
-                print('ERRO_FECHANDO_REGISTRO', str(error))
+                if cfg.CONSOLE_TELEMETRY:
+                    print('ERRO_FECHANDO_REGISTRO', str(error))
             self.file = None

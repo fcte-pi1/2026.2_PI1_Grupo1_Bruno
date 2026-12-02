@@ -19,6 +19,10 @@ class RecoveryController:
         self.cooldown_reads = 0
 
     def begin_recovery(self, frame, cause):
+        sides = [(distance(frame.get(name)), name) for name in ('left', 'right')]
+        sides = [(value, name) for value, name in sides if value is not None]
+        if not sides:
+            return (0, 0, 0, 'sem_leitura_lateral')
         if self.tries >= cfg.RECOVERY_MAX_TRIES:
             self.blocked_anchor = dict(frame)
             self.cooldown_reads = 0
@@ -26,8 +30,6 @@ class RecoveryController:
         self.tries += 1
         self.good_forward = 0
         self.close_seen = 0
-        sides = [(distance(frame.get(name)), name) for name in ('left', 'right')]
-        sides = [(value, name) for value, name in sides if value is not None]
         preferred = max(sides)[1]
         other = 'left' if self.direction == 'right' else 'right'
         if self.direction is not None and distance(frame.get(other)) is not None:
@@ -47,12 +49,15 @@ class RecoveryController:
     def decide(self, frame):
         frame = {name: distance(frame.get(name)) for name in ('front', 'left', 'right')}
         front = frame['front']
-        if front is None or (frame['left'] is None and frame['right'] is None):
+        if front is None:
             self.good_forward = 0
             self.close_seen = 0
             self.previous_action = None
             self.release_seen = 0
             return (0, 0, 0, 'sem_leitura')
+        if frame['left'] is None and frame['right'] is None and (self.pending or front <= cfg.TIMED_STOP_CM):
+            self.release_seen = 0
+            return (0, 0, 0, 'sem_leitura_lateral')
         if self.blocked_anchor is not None:
             self.cooldown_reads += 1
             changed = any(frame[name] is not None and self.blocked_anchor[name] is not None
@@ -61,7 +66,7 @@ class RecoveryController:
             self.release_seen = self.release_seen + 1 if front >= cfg.TIMED_CLEAR_CM and changed else 0
             if self.release_seen >= 3:
                 self.__init__()
-            elif cfg.RECOVERY_REPEAT and self.cooldown_reads >= cfg.RECOVERY_PAUSE_FRAMES:
+            elif cfg.RECOVERY_REPEAT and not self.release_seen and self.cooldown_reads >= cfg.RECOVERY_PAUSE_FRAMES:
                 last_direction = self.direction
                 self.__init__()
                 self.direction = last_direction

@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'firmware' / 'autonomo'))
 from maze_recovery import RecoveryController
+import maze_config as cfg
 
 
 class RecoveryTests(unittest.TestCase):
@@ -58,7 +59,7 @@ class RecoveryTests(unittest.TestCase):
             if p.decide(f)[3] == 'aguardando_liberacao':
                 break
         last_direction = p.direction
-        for _ in range(5):
+        for _ in range(cfg.RECOVERY_PAUSE_FRAMES - 1):
             self.assertEqual(p.decide(f)[:3], (0, 0, 0))
         self.assertEqual(p.decide(f)[3], 'recuperacao_pausa_novo_ciclo')
         self.assertNotEqual(p.direction, last_direction)
@@ -70,6 +71,13 @@ class RecoveryTests(unittest.TestCase):
         for _ in range(50):
             self.assertEqual(p.decide(dict(front=None, left=20, right=30))[:3], (0, 0, 0))
 
+    def test_thousands_of_failed_attempts_do_not_disable_recovery(self):
+        p = RecoveryController()
+        actions = [p.decide(dict(front=3, left=20, right=30))[3] for _ in range(10000)]
+        self.assertGreater(actions.count('recuperacao_recuo'), 1000)
+        for start in range(0, 10000, 100):
+            self.assertIn('recuperacao_recuo', actions[start:start + 100])
+
     def test_recovery_turn_does_not_drop_power_after_initial_pulses(self):
         p = RecoveryController()
         f = dict(front=15, left=20, right=30)
@@ -80,3 +88,21 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(abs(lp), 165)
         self.assertEqual(abs(rp), 165)
         self.assertEqual(action, 'recuperacao_continua_right')
+
+    def test_open_surface_does_not_trigger_recovery(self):
+        p = RecoveryController()
+        for _ in range(100):
+            self.assertEqual(p.decide(dict(front=50, left=None, right=None))[3], 'forward')
+        self.assertEqual(p.tries, 0)
+
+    def test_pending_maneuver_waits_for_lateral_echoes(self):
+        p = RecoveryController()
+        p.begin_recovery(dict(front=3, left=20, right=30), 'teste')
+        before = len(p.pending)
+        self.assertEqual(p.decide(dict(front=30, left=None, right=None))[:3], (0, 0, 0))
+        self.assertEqual(len(p.pending), before)
+
+    def test_recovery_without_any_side_measurement_waits(self):
+        p = RecoveryController()
+        self.assertEqual(p.begin_recovery(dict(front=3, left=None, right=None), 'teste')[:3], (0, 0, 0))
+        self.assertEqual(p.tries, 0)

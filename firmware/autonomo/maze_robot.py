@@ -2,11 +2,34 @@
 import time
 import machine
 import micropython
+import os
 from machine import Pin, PWM
 import maze_config as cfg
 from maze_policy import Policy
 
 MASK = (1 << 29) - 1
+MANUAL_STOP_FILE = '/maze_manual_stop'
+
+
+def remember_manual_stop():
+    # Ctrl-C e uma ordem explicita: nao retomar sozinho apos reset do WDT.
+    with open(MANUAL_STOP_FILE, 'w') as marker:
+        marker.write('USB')
+    os.sync()
+
+
+def manual_stop_active():
+    if machine.reset_cause() == machine.PWRON_RESET:
+        try:
+            os.remove(MANUAL_STOP_FILE)
+        except OSError:
+            pass
+        return False
+    try:
+        os.stat(MANUAL_STOP_FILE)
+        return True
+    except OSError:
+        return False
 
 
 class RobotFault(Exception):
@@ -181,13 +204,15 @@ class Robot:
                 from maze_log import RunLog
                 log = RunLog('last_run.jsonl', dict(seconds=seconds, pwm=cfg.TIMED_PWM,
                              turn_pwm=cfg.TIMED_TURN_PWM, forward_ms=cfg.FORWARD_MS,
-                             turn_ms=cfg.TURN_MS, reset_cause=machine.reset_cause()))
+                             turn_ms=cfg.TURN_MS, policy=cfg.NAVIGATION_POLICY,
+                             reset_cause=machine.reset_cause()))
             if countdown:
                 for i in range(cfg.START_DELAY_MS // 1000, 0, -1):
-                    print('INICIA_EM', i)
+                    if cfg.CONSOLE_TELEMETRY:
+                        print('INICIA_EM', i)
                     time.sleep_ms(1000)
             if watchdog:
-                self.watchdog = machine.WDT(timeout=2000)
+                self.watchdog = machine.WDT(timeout=cfg.WATCHDOG_TIMEOUT_MS)
             start = time.ticks_ms()
             started = start
             while seconds is None or time.ticks_diff(time.ticks_ms(), start) < seconds * 1000:
@@ -201,7 +226,8 @@ class Robot:
                     self.feed()
                     log.sample(elapsed, frame, action, lp, rp, duration)
                     self.feed()
-                print('NAV', frame, action)
+                if cfg.CONSOLE_TELEMETRY:
+                    print('NAV', frame, action)
                 if not duration:
                     self.stop()
                     # Permanece medindo durante o ensaio, sem insistir com motores travados.
@@ -210,6 +236,9 @@ class Robot:
                 self.drive_ms(lp, rp, duration)
         except KeyboardInterrupt:
             reason = 'interrompido_pelo_usb'
+            self.stop()
+            if watchdog:
+                remember_manual_stop()
             raise
         except Exception as error:
             reason = str(error)
@@ -287,12 +316,12 @@ class Robot:
 
 def start():
     robot = Robot()
+    restart = False
     try:
         if not cfg.AUTO_START:
             print('AUTONOMIA_DESABILITADA_PARA_CALIBRACAO')
             return
-        if machine.reset_cause() == machine.WDT_RESET:
-            print('PARADO_APOS_WATCHDOG; REVISAR_ANTES_DE_REINICIAR')
+        if manual_stop_active():
             return
         if getattr(cfg, 'NAVIGATION_MODE', 'encoder') == 'timed':
             robot.run_timed(seconds=getattr(cfg, 'BOOT_RUN_SECONDS', None), watchdog=True,
@@ -300,11 +329,17 @@ def start():
         else:
             robot.run(seconds=getattr(cfg, 'BOOT_RUN_SECONDS', None), watchdog=True)
     except KeyboardInterrupt:
-        print('PARADO_PELO_USB')
-    except Exception as error:
-        print('PARADO_POR_FALHA', error)
+        robot.stop()
+        remember_manual_stop()
+    except Exception:
+        # Reinicia sensores e politica em vez de permanecer parado alimentando WDT.
+        restart = True
     finally:
         robot.close()
+    if restart:
+        time.sleep_ms(500)
+        machine.reset()
+        return
     # WDT nao pode ser desligado. Mantem estado parado ate reset ou Ctrl-C.
     while robot.watchdog is not None:
         robot.feed()

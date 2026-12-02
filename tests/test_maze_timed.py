@@ -34,18 +34,19 @@ class TimedTests(unittest.TestCase):
             self.assertGreater(p.decide(dict(front=4, left=4, right=4))[2], 0)
         self.assertEqual(p.decide(dict(front=4, left=4, right=4))[:3], (0, 0, 0))
 
-    def test_close_right_slows_left_wheel(self):
+    def test_close_right_does_not_change_clear_heading(self):
         lp, rp, ms, action = TimedPolicy().decide(dict(front=30, left=10, right=2))
-        self.assertLess(lp, rp)
+        self.assertEqual(lp, rp)
+        self.assertEqual(action, 'forward')
 
     def test_unknown_side_not_assumed_open(self):
         self.assertEqual(TimedPolicy().decide(dict(front=5, left=20, right=None))[3], 'left')
 
-    def test_prefers_confirmed_larger_side_before_wall(self):
+    def test_larger_side_does_not_interrupt_clear_front(self):
         p = TimedPolicy()
         f = dict(front=30, left=60, right=20)
-        self.assertEqual(p.decide(f)[3], 'confirmando_direcao')
-        self.assertEqual(p.decide(f)[3], 'left')
+        for _ in range(30):
+            self.assertEqual(p.decide(f)[3], 'forward')
 
     def test_single_large_side_reading_does_not_turn(self):
         p = TimedPolicy()
@@ -88,25 +89,33 @@ class TimedTests(unittest.TestCase):
             self.assertEqual(p.decide(dict(front=10 + (i % 2)*5, left=20+i*2, right=30+i*2))[3], 'right')
         self.assertEqual(p.decide(dict(front=10, left=52, right=62))[3], 'giro_sem_caminho')
 
-    def test_forward_without_progress_tries_open_side(self):
+    def test_constant_clear_distances_do_not_imply_stall(self):
         p = TimedPolicy()
         f = dict(front=35, left=20, right=25)
-        for _ in range(6):
+        for _ in range(30):
             self.assertEqual(p.decide(f)[3], 'forward')
-        self.assertEqual(p.decide(f)[3], 'right')
 
-    def test_forward_stuck_without_side_space_stops(self):
+    def test_narrow_sides_do_not_override_clear_front(self):
         p = TimedPolicy()
         f = dict(front=35, left=5, right=6)
-        for _ in range(6):
+        for _ in range(30):
             self.assertEqual(p.decide(f)[3], 'forward')
-        self.assertEqual(p.decide(f)[3], 'preso_sem_espaco')
 
-    def test_confirmed_close_left_turns_toward_free_right(self):
+    def test_close_left_does_not_trigger_unrequested_turn(self):
         p = TimedPolicy()
         f = dict(front=35, left=3, right=20)
-        self.assertEqual(p.decide(f)[3], 'forward')
-        self.assertEqual(p.decide(f)[3], 'right')
+        for _ in range(30):
+            lp, rp, _, action = p.decide(f)
+            self.assertEqual(action, 'forward')
+            self.assertEqual(lp, rp)
+
+    def test_clear_front_allows_forward_without_lateral_echoes(self):
+        p = TimedPolicy()
+        for _ in range(30):
+            self.assertEqual(p.decide(dict(front=50, left=None, right=None))[3], 'forward')
+
+    def test_blocked_front_waits_for_lateral_reading(self):
+        self.assertEqual(TimedPolicy().decide(dict(front=10, left=None, right=None))[:3], (0, 0, 0))
 
     def test_slow_forward_progress_is_not_stall(self):
         p = TimedPolicy()
