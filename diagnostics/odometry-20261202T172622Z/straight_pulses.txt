@@ -1,0 +1,4 @@
+{"ticks": [67, 62], "frame": {"front": 50.4, "right": 31.6, "left": 9.1}, "pulse": 1, "ms": 150}
+{"ticks": [68, 63], "frame": {"front": 46.1, "right": 16.2, "left": 9.5}, "pulse": 2, "ms": 150}
+{"frame": {"front": 10.2, "right": 9.4, "left": 12.5}, "event": "interrompido"}
+{"frame": {"front": 10.2, "right": 5.2, "left": 35.6}, "event": "fim", "ticks_total": [211, 184]}

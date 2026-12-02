@@ -1,0 +1,15 @@
+{"amostra": 1, "sensores": {"front": 50.7, "right": 60.6, "left": 51.8}}
+{"amostra": 2, "sensores": {"front": 38.2, "right": 61.1, "left": 51.7}}
+{"amostra": 3, "sensores": {"front": 38.1, "right": 61.5, "left": 51.7}}
+{"amostra": 4, "sensores": {"front": 38.6, "right": 61.5, "left": 51.7}}
+{"amostra": 5, "sensores": {"front": 38.6, "right": 61.1, "left": 51.7}}
+{"amostra": 6, "sensores": {"front": 37.0, "right": 61.1, "left": 51.7}}
+{"amostra": 7, "sensores": {"front": 37.0, "right": 61.1, "left": 51.8}}
+{"amostra": 8, "sensores": {"front": 36.8, "right": 61.0, "left": 51.7}}
+{"amostra": 9, "sensores": {"front": 36.8, "right": 61.1, "left": 51.7}}
+{"amostra": 10, "sensores": {"front": 37.5, "right": 61.1, "left": 51.7}}
+{"amostra": 11, "sensores": {"front": 37.5, "right": 61.1, "left": 51.7}}
+{"amostra": 12, "sensores": {"front": 36.8, "right": 61.1, "left": 51.7}}
+{"amostra": 13, "sensores": {"front": 36.8, "right": 61.1, "left": 51.7}}
+{"amostra": 14, "sensores": {"front": 36.7, "right": 61.0, "left": 51.7}}
+{"amostra": 15, "sensores": {"front": 37.2, "right": 61.1, "left": 51.7}}

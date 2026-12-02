@@ -1,0 +1,1 @@
+65 testes unittest passaram. Firmware enviado com verificacao SHA256. Ensaio real da placa: 30551 ms, 50 pulsos planejados, motores desabilitados. Nao constitui ensaio fisico do labirinto. Depois do ensaio, reset do watchdog com parada manual persistente verificada. BOOT_RUN_SECONDS=None; RECOVERY_REPEAT=True; WATCHDOG_TIMEOUT_MS=5000; CONSOLE_TELEMETRY=False.

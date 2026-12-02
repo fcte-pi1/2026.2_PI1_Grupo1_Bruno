@@ -1,0 +1,6 @@
+{"frame": {"front": 36.5, "right": 13.2, "left": 6.5}, "event": "precheck", "clear": 1}
+{"frame": {"front": 36.5, "right": 13.2, "left": 6.5}, "event": "precheck", "clear": 2}
+{"frame": {"front": 36.5, "right": 13.2, "left": 6.8}, "event": "precheck", "clear": 3}
+{"ticks": [26, 36], "frame": {"front": 36.5, "right": 13.2, "left": 6.8}, "pulse": 1, "ms": 120}
+{"frame": {"front": 23.4, "right": 11.4, "left": 8.4}, "event": "interrompido"}
+{"frame": {"front": 25.2, "right": 12.8, "left": 8.8}, "event": "fim", "ticks_total": [31, 41]}

@@ -1,0 +1,2 @@
+{"frame": {"front": 9.8, "right": 48.0, "left": 29.8}, "event": "interrompido"}
+{"frame": {"front": 32.5, "right": 42.6, "left": 178.0}, "event": "fim", "ticks_total": [0, 0]}

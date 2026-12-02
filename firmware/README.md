@@ -4,10 +4,15 @@ Este diretorio preserva o trabalho executado na ESP32-S3 N8R2 em 01/12/2026.
 E um conjunto separado de `src/firmware/robot`, que permanece no repositorio.
 Os arquivos de `autonomo/` correspondem a ultima configuracao gravada na placa.
 
-**Estado em 02/12/2026:** houve movimento real, leitura de tres sensores e
-tentativas de recuperacao, mas o usuario ainda relata paradas definitivas.
-A causa da ultima parada nao foi determinada. O funcionamento continuo no
-labirinto e a capacidade de escapar de toda obstrucao NAO estao validados.
+**Estado final em 02/12/2026:** firmware com avanço reto, recuperação contínua
+e memória aproximada de trajetos por encoders. Os 79 testes locais passaram.
+A versão final com memória não foi testada andando no labirinto: o usuário pediu
+encerrar os testes físicos. Não garante ausência de revisitas nem que escape de
+qualquer obstrução. Consulte [o roteiro de apresentação](../docs/APRESENTACAO_CARRINHO.md).
+
+O usuário confirmou anteriormente que o modo de avanço manteve a direção desejada.
+Na coleta mais recente, os três sensores ativos responderam nas 15 amostras;
+o frontal oscilou mais. O sensor traseiro permanece desativado.
 
 ## Conteudo
 
@@ -41,9 +46,14 @@ ligada, mas houve oscilacoes e falhas intermitentes. Os ECHO passam pelo convers
 de nivel. O sentido 18/16 foi confirmado pela reducao da distancia frontal;
 uma identificacao visual anterior havia levado a configuracao oposta.
 
-Os encoders responderam de forma desigual. O modo ativo usa tempo, nao contagens
-nem giros de 90 graus calibrados. `MOTOR_CALIBRATED=True` registra o sentido
-observado; `TURN_CALIBRATED=False` continua indicando ausencia de calibracao angular.
+O movimento continua comandado por pulsos temporizados. Os encoders agora também
+estimam a trajetória: 211/184 contagens em 6 cm observados; separação das rodas
+informada de 9 cm; fator angular ajustado de 64,38 graus estimados para cerca de
+90 graus observados. Esta é uma calibração inicial, com uma amostra de avanço e
+uma de giro direito. O sentido de rotação é inferido pelo comando do motor,
+pois usamos somente um canal de cada encoder. Patinagem não é detectada.
+`TURN_CALIBRATED=False` refere-se ao controlador antigo por alvo de contagens,
+que permanece inativo; não impede o modo temporizado com memória aproximada.
 
 ## Comportamento da versao preservada
 
@@ -52,19 +62,36 @@ observado; `TURN_CALIBRATED=False` continua indicando ausencia de calibracao ang
   solicitados correspondem ao periodo de observacao, nao a um temporizador ativo.
 - Mede com os motores parados e filtra tres amostras frontais. Timeout nao e
   interpretado como caminho livre.
-- Inicia desvio com frente ate 22 cm; confirma frente de pelo menos 25 cm em
-  tres quadros antes de sair da curva. Frente de 35 cm ou mais tem prioridade
-  sobre uma lateral mais distante. Ha desvios adicionais por proximidade lateral.
+- Politica atual: `straight_until_blocked`. Segue em frente enquanto a leitura
+  frontal estiver acima de 22 cm. Laterais mais abertas, proximas ou distancias
+  constantes nao iniciam curvas. Diante de obstaculo frontal, escolhe um lado e
+  confirma frente de pelo menos 25 cm em tres quadros antes de voltar ao avanco.
+  Comando de avanco igual nas duas rodas nao substitui calibracao mecanica de rumo.
+- `ROUTE_MEMORY_ENABLED=True`: integra deslocamento e rumo pelos encoders e
+  registra entradas em células de 15 cm. Ao precisar virar, se ambas as laterais
+  indicarem pelo menos 22 cm livres, prefere a região estimada menos visitada.
+  Empates usam a maior distância lateral. Mantém avanço reto com a frente livre.
+  Não bloqueia retornos necessários nem as manobras de recuperação.
+- A memória vive em RAM, reinicia com a autonomia e retém no máximo 512 células;
+  ao atingir esse limite, descarta as mais antigas. Três comandos consecutivos
+  sem contagens em uma roda desabilitam somente a memória, mantendo navegação
+  por sensores. Não é SLAM nem reconhecimento garantido de locais.
 - Limita cada pulso a 150 ms. Avanco usa PWM 150; giro normal 140; giro de
   recuperacao 165. Valores de PWM sao na escala 0-255.
 - Recuperacao pausa, recua 120/150/150 ms nas tentativas sucessivas e alterna
-  giros. Apos tres tentativas, pausa por seis quadros validos e inicia outro ciclo.
+  giros. Apos tres tentativas, pausa por dois quadros validos e inicia outro ciclo.
   Esses recuos sao breves porque nao existe leitura traseira confiavel.
-- Ausencia do frontal ou de ambas as laterais mantem motores parados e novas
-  leituras. Se a falha persistir, o carrinho pode continuar parado indefinidamente.
-- Erros inesperados param o programa; reset por watchdog bloqueia novo arranque
-  nessa inicializacao. Portanto, retirar o limite de tempo nao eliminou todas as
-  causas de parada. Esse e um problema ainda aberto.
+- Ausencia de leitura frontal mantem motores parados e novas leituras. Sem
+  ecos laterais, pode seguir em frente se o frontal indicar passagem; para
+  escolher uma curva ou executar recuperacao precisa de uma lateral valida.
+  Se a leitura necessaria nao voltar, pode continuar parado indefinidamente.
+- Erros de execucao reiniciam a placa; reset por watchdog retoma a autonomia.
+  Watchdog de 5 s e telemetria USB continua desabilitada. Ctrl-C grava uma
+  parada manual, preservada em resets e liberada ao desligar toda a alimentacao
+  (inclusive USB) e religar. Isso evita movimento durante manutencao.
+- Validação: 79 testes locais para a versão final. O ensaio anterior de 30,5 s
+  na placa, com motores desabilitados, avaliou a correção do watchdog antes da
+  adição da memória. Não valida a navegação física da versão final.
 
 ## Ferramenta serial
 
@@ -88,7 +115,7 @@ python tools/board_tool.py --port COM3 put firmware/autonomo/maze_config.py --na
 O upload verifica SHA256 e preserva a versao anterior na placa. Para uma
 instalacao completa, os arquivos de `autonomo/` devem ficar na raiz da ESP32:
 `maze_config.py`, `maze_policy.py`, `maze_timed.py`, `maze_log.py`,
-`maze_recovery.py`, `maze_robot.py` e, por ultimo, `main.py`.
+`maze_recovery.py`, `maze_memory.py`, `maze_robot.py` e, por ultimo, `main.py`.
 Use `AUTO_START=False` durante instalacao e verificacao; a versao preservada no
 repositorio esta em `True`, conforme o ultimo pedido de teste continuo.
 
@@ -106,7 +133,9 @@ As pausas de leitura/recuperacao fazem parte da navegacao.
 
 `last_run.jsonl` na placa registra configuracao, tempo relativo, distancias,
 comando e duracao do pulso. O anterior fica em `last_run.jsonl.previous`.
-O registro e limitado a 1200 amostras; o controle continua apos esse limite.
+O registro é limitado a 1200 amostras; o controle continua após esse limite.
+A cada dez amostras, enquanto dentro do limite, registra a posição estimada,
+o rumo, o número de células lembradas e escolhas influenciadas pela memória.
 Um desligamento pode deixar o registro sem evento `fim`: isso nao identifica,
 sozinho, se houve falta de energia, reset ou desligamento manual.
 
