@@ -1,0 +1,150 @@
+[
+  {
+    "path": "firmware/autonomo/main.py",
+    "sha256": "460d999de6570b28ad73a9b15cd67109f15950be585af43a80096fa61fb642d8"
+  },
+  {
+    "path": "firmware/autonomo/maze_config.py",
+    "sha256": "47ba0aaa431caac658af749851e0713e487464e1c7a2113b8f8cd9bd8a80354f"
+  },
+  {
+    "path": "firmware/autonomo/maze_log.py",
+    "sha256": "9c833f7655d26cdba8b3ca5a882f47f797bbee3f23f7dc379a10c1557201c4e6"
+  },
+  {
+    "path": "firmware/autonomo/maze_policy.py",
+    "sha256": "d5b91ab0b4a4b5eb241879aa4ca061073a126c68c41e476e8b346d4abdc50d84"
+  },
+  {
+    "path": "firmware/autonomo/maze_recovery.py",
+    "sha256": "4bec691033f913f357f9d5117c85358b6b0fbad50355a83e9d9ff4146892bb9e"
+  },
+  {
+    "path": "firmware/autonomo/maze_robot.py",
+    "sha256": "8dafc3c04a9baf0ffa009bdcc865c6cd22bacf0258e96080ae6f4b35b7867265"
+  },
+  {
+    "path": "firmware/autonomo/maze_timed.py",
+    "sha256": "c93e288a653e56d256f349426c4d931749efcbe54d32b8bbe539f751846525da"
+  },
+  {
+    "path": "firmware/diagnostico/diagnostico.ino",
+    "sha256": "4dab1b532a7a27cdd9222e0ffeae2c67406f8eed9d49208ea5c2e566f0090903"
+  },
+  {
+    "path": "firmware/diagnostico/pinos.h",
+    "sha256": "ef83ce3067ceade532d03a8a1073fe44476455e3c771769f2364dab11c7dcd34"
+  },
+  {
+    "path": "firmware/micropython/calibrar_deslocamento.py",
+    "sha256": "0f4184ab41fc80501113508cde5fe432a676c86203d6b0b4fcc95869ce42db76"
+  },
+  {
+    "path": "firmware/micropython/calibrar_sentido.py",
+    "sha256": "a0ee0d3a7045f37b136fc346c47b4c6ab11c267bc3d89d15619e3769853a4ec3"
+  },
+  {
+    "path": "firmware/micropython/conferir_encoders_nova_frente.py",
+    "sha256": "b0f5923ac753f763c39da864238b38ff7e4c469bf61cab2edfb0346f57537c3c"
+  },
+  {
+    "path": "firmware/micropython/ler_sensores.py",
+    "sha256": "856ffb99572c27a5114b25d63001db4723eaf65eb58e3f13f9fd5d1d66ef7c19"
+  },
+  {
+    "path": "firmware/micropython/mapear_sensores.py",
+    "sha256": "df03cf35e63e8765e349e710e7861f47e14988f22dd17f9da96dd3fa6e459d59"
+  },
+  {
+    "path": "firmware/micropython/parar_diagnostico.py",
+    "sha256": "fb53114654c7fb4a0be111c8e97220b4220f1c90ddde039fb2ded8d24e50f5e9"
+  },
+  {
+    "path": "firmware/micropython/retestar_todos.py",
+    "sha256": "1e96258a3a5bb586201df7932201120f1782091af27d59e0b4ef1251541119a6"
+  },
+  {
+    "path": "firmware/micropython/testar_gpio38_isolado.py",
+    "sha256": "d083527fd652c7b6a482a7dae69b195a1c62ef8168fbd570fb56b2bef0e44043"
+  },
+  {
+    "path": "firmware/micropython/testar_motores.py",
+    "sha256": "6123f4e3c3aff05acf765bf00db0baf10b57f0f7363b78cb47443a7806ff2077"
+  },
+  {
+    "path": "firmware/micropython/teste_cruzado_echo.py",
+    "sha256": "d1b160869ebd40110b0b68d9496842f9efa89472d3999e1654af8f0cd45b4fcc"
+  },
+  {
+    "path": "firmware/micropython/teste_cruzado_lv.py",
+    "sha256": "0c30a348b2d8c7eba496d6b5bbfce4a2932f9c0609a8630c28a9679919d0c314"
+  },
+  {
+    "path": "firmware/micropython/verificar_echo.py",
+    "sha256": "48be22ab219d41299edb18ccbc68ce0d3d14fb886c59aa5e8fe20fdc0ca61bf4"
+  },
+  {
+    "path": "diagnostics/recovery-20261201T225621Z/before_adjustment.jsonl",
+    "sha256": "9a1620b896bc312a11766b6e34a0e7690023e0aa320088771f20be49039abd27"
+  },
+  {
+    "path": "diagnostics/recovery-20261201T225822Z/before_sustained_turn.jsonl",
+    "sha256": "7b34ba0042c69c94b7e7c2148d1f8eb181cd5ddbdcba1443f891576c788cfef2"
+  },
+  {
+    "path": "diagnostics/recovery-20261201T230030Z/before_clearance_change.jsonl",
+    "sha256": "3e3f78c216c0d3a54e22872cda3b4ad1d73f5421b3ad52a993c8cc35763d558a"
+  },
+  {
+    "path": "diagnostics/recovery-20261201T230301Z/before_continuous_mode.jsonl",
+    "sha256": "60a1d207f0941b6246ec649767682e43c0ed6252fceb2c1e3d19499b9b6dcf6d"
+  },
+  {
+    "path": "diagnostics/run-20261201T223027Z/last_run.jsonl",
+    "sha256": "2a1a7a8e4675fc665e173a5eda15ced470540bc8758f7bf5207db0749e83226e"
+  },
+  {
+    "path": "diagnostics/run-20261201T223027Z/last_run.jsonl.previous",
+    "sha256": "77e7619cdf5d15c1ebfab73e585b0663134306ae40f4068bf3cd7092836e2f0b"
+  },
+  {
+    "path": "tests/diagnostico_test.cpp",
+    "sha256": "8a7a268b9f3dcaca162505d9ac4f551a5cc8b27e0141d32efc60a0aeda2e8b53"
+  },
+  {
+    "path": "tests/test_maze_log.py",
+    "sha256": "92c7a01f042c3c9520a1a0324b72d50ef69179208e7ea0659fa96162c9a50af5"
+  },
+  {
+    "path": "tests/test_maze_policy.py",
+    "sha256": "c749152821e63e9f280f25011816b5cd06a6fc468da3b3731074776d86a95c3b"
+  },
+  {
+    "path": "tests/test_maze_recovery.py",
+    "sha256": "398ca65a5c1a72a8fbd0cc6e4a08344989a6d03e2111e6e2a18da769fd1d258e"
+  },
+  {
+    "path": "tests/test_maze_robot.py",
+    "sha256": "ab17385cd6659d523b2f193fb6df87e971269576ecc08970663168ab05a95b44"
+  },
+  {
+    "path": "tests/test_maze_timed.py",
+    "sha256": "99226b0106a4e0972a59063d1b0fb2b8f2123359818f0eb19ecb220d427b9041"
+  },
+  {
+    "path": "tests/fakes/Arduino.h",
+    "sha256": "840d2b3fe3c3936b742537a6d0cc05d763c6fa0ac2dd05cd831071b916fdbdbf"
+  },
+  {
+    "path": "tools/board_tool.py",
+    "sha256": "1f2815b50c62209d1aa52ac75c6f72f89273d29de4907be462592061ddc1919a"
+  },
+  {
+    "path": "arduino-cli.yaml",
+    "sha256": "c25ee5daec25b016d6d278913febb18e0f441417f633716a0d90e0715db69542"
+  },
+  {
+    "path": "compilar.ps1",
+    "sha256": "7e058b134c412a8cd1161f5900f0011bce3da4d907ed8ab1d2d8eeb7359edbb5"
+  }
+]

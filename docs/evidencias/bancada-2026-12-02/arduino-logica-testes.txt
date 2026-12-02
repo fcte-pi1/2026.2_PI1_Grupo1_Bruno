@@ -1,0 +1,1 @@
+OK: partida parada, armamento unico, expiracao, parada por tempo, desconexao, PARAR, overflow, mapa dos sensores e falha PWM.

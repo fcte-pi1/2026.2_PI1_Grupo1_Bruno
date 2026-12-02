@@ -1,0 +1,32 @@
+{
+  "data": "2026-12-02",
+  "micropython": {
+    "comando": "python -m unittest discover -s tests -p 'test_maze_*.py' -v",
+    "testes": 56,
+    "exit_code": 0
+  },
+  "diagnostico_cpp": {
+    "exit_code_compilacao": 0,
+    "exit_code_execucao": 0,
+    "ajuste": "Expectativas corrigidas para canal B desativado; GPIO37/38 nao podem ser acionados."
+  },
+  "arduino": {
+    "core": "esp32:esp32@3.3.13",
+    "fqbn": "esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=cdc,PSRAM=disabled,FlashSize=8M",
+    "exit_code": 0,
+    "programa_bytes": 370773,
+    "variaveis_globais_bytes": 55456,
+    "gravado_na_placa": false
+  },
+  "validacao_fisica_completa": false,
+  "pendencias": [
+    "Usuario ainda relata parada definitiva no modo continuo.",
+    "Canal ultrassonico 37/38 sem leitura confiavel.",
+    "Calibracao angular e confiabilidade dos encoders pendentes."
+  ],
+  "publicacao": {
+    "branch": "dev",
+    "base": "b330265f89d53e90dbf2bfac04c1295f5d0af516",
+    "backups_credenciais_binarios_excluidos": true
+  }
+}

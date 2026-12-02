@@ -1,5 +1,11 @@
 # Carrinho: software preparado para a proxima bancada
 
+> Atualizacao de 02/12/2026: este guia descreve o pacote experimental anterior
+> em `src/firmware/robot`. O trabalho executado depois na placa esta documentado
+> em [firmware/README.md](firmware/README.md), com tres sensores e controle por
+> tempo. As paradas fisicas ainda nao foram resolvidas. Nao misturar as duas
+> instalacoes nem tratar testes no computador como validacao do carrinho.
+
 Preparado em 19/11/2026. Firmware experimental para a montagem da equipe.
 A parte nova esta em `src/firmware/robot`; os modulos anteriores foram
 preservados. Esta versao ainda nao foi gravada nem validada na ESP.

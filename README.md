@@ -73,3 +73,13 @@ A pinagem deste pacote segue a planilha da montagem de bancada e difere do
 INT02. A navegacao inicia bloqueada ate validar estabilidade e medidas reais.
 Os [resultados de validacao](VALIDACAO_ROBO.json) registram testes no computador;
 a validacao fisica do novo firmware permanece pendente.
+
+## Bancada de dezembro de 2026
+
+O [firmware de bancada](firmware/README.md) registra a versao MicroPython
+efetivamente testada na ESP32-S3 N8R2, com tres ultrassons, navegacao por tempo,
+recuperacao e registro de execucoes. Ferramentas e testes acompanham o codigo.
+Esse conjunto fica separado de `src/firmware/robot` e preserva a pinagem
+observada nessa montagem. Ainda ha paradas definitivas e dificuldade para se
+soltar de paredes; funcionamento continuo no labirinto nao esta validado.
+Veja os [registros reais](diagnostics/README.md) e o guia antes de gravar a placa.
